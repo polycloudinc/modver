@@ -1,0 +1,47 @@
+name: Publish modver CLI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ala-modver-cli/**'
+      - '.forgejo/workflows/publish-modver.yaml'
+      - 'version'
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: docker
+    container:
+      image: node:22
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install dependencies
+        run: npm ci
+        working-directory: ala-modver-cli/als-modver-cli-main
+
+      - name: Set version
+        run: |
+          source ./modver.sh
+          echo VERSION=$VERSION_FULL_DOTTED_3
+          node -e "const p=require('./package.json');p.version='${VERSION_FULL_DOTTED_3}';require('fs').writeFileSync('package.json',JSON.stringify(p,null,2)+'\n')"
+        working-directory: ala-modver-cli/als-modver-cli-main
+
+      - name: Build
+        run: npm run build
+        working-directory: ala-modver-cli/als-modver-cli-main
+
+      - name: Configure Forgejo registry
+        run: |
+          HOST=$(echo "$GITHUB_SERVER_URL" | sed 's|https://||')
+          echo "//${HOST}/api/packages/aleisium/npm/:_authToken=${{ secrets.PACKAGES_TOKEN }}" > .npmrc
+          echo "@aleisium:registry=${GITHUB_SERVER_URL}/api/packages/aleisium/npm/" >> .npmrc
+        working-directory: ala-modver-cli/als-modver-cli-main
+
+      - name: Publish
+        run: npm publish
+        working-directory: ala-modver-cli/als-modver-cli-main

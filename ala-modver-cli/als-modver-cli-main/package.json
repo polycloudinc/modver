@@ -1,0 +1,10 @@
+{
+  "name": "@aleisium/modver",
+  "version": "0.0.0",
+  "bin": {
+    "modver": "./modver.sh"
+  },
+  "scripts": {
+    "build": "chmod +x modver.sh"
+  }
+}
