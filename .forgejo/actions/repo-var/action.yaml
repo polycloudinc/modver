@@ -32,71 +32,23 @@ runs:
         API="$GITHUB_SERVER_URL/api/v1/repos/$GITHUB_REPOSITORY/actions/variables/$NAME"
 
         get_current() {
-          echo "[DEBUG] GET $API" >&2
           local RESP
           RESP=$(curl -sS -w "\n%{http_code}" -H "Authorization: token $TOKEN" "$API")
           local HTTP_CODE
           HTTP_CODE=$(echo "$RESP" | tail -1)
           local BODY
           BODY=$(echo "$RESP" | sed '$d')
-          echo "[DEBUG] HTTP $HTTP_CODE" >&2
-          echo "[DEBUG] body: $BODY" >&2
           local VAL
           VAL=$(echo "$BODY" | sed -n 's/.*"data":"\([^"]*\)".*/\1/p')
-          echo "[DEBUG] extracted (data): '$VAL'" >&2
-          if [ -z "$VAL" ]; then
-            VAL=$(echo "$BODY" | sed -n 's/.*"value":"\([^"]*\)".*/\1/p')
-            echo "[DEBUG] extracted (value): '$VAL'" >&2
-          fi
           echo "$VAL"
         }
 
         put_variable() {
-          local VAL="$1"
-
-          # try "value" field name
-          echo "[DEBUG] === PUT attempt with field: value ===" >&2
-          local BODY="{\"value\":\"$VAL\"}"
-          local RESP
-          RESP=$(curl -sS -w "\n%{http_code}" -X PUT -H "Content-Type: application/json" -H "Authorization: token $TOKEN" -d "$BODY" "$API")
+          local BODY="{\"value\":\"$1\"}"
           local HTTP_CODE
-          HTTP_CODE=$(echo "$RESP" | tail -1)
-          local RES_BODY
-          RES_BODY=$(echo "$RESP" | sed '$d')
-          echo "[DEBUG] PUT body=$BODY -> HTTP $HTTP_CODE" >&2
-          echo "[DEBUG] response: $RES_BODY" >&2
-
-          if [ "$HTTP_CODE" != "200" ] && [ "$HTTP_CODE" != "201" ]; then
-            # try "data" field name
-            echo "[DEBUG] === PUT attempt with field: data ===" >&2
-            BODY="{\"data\":\"$VAL\"}"
-            RESP=$(curl -sS -w "\n%{http_code}" -X PUT -H "Content-Type: application/json" -H "Authorization: token $TOKEN" -d "$BODY" "$API")
-            HTTP_CODE=$(echo "$RESP" | tail -1)
-            RES_BODY=$(echo "$RESP" | sed '$d')
-            echo "[DEBUG] PUT body=$BODY -> HTTP $HTTP_CODE" >&2
-            echo "[DEBUG] response: $RES_BODY" >&2
-          fi
-
-          if [ "$HTTP_CODE" != "200" ] && [ "$HTTP_CODE" != "201" ]; then
-            # try POST with "value" field name
-            echo "[DEBUG] === POST attempt with field: value ===" >&2
-            BODY="{\"value\":\"$VAL\"}"
-            RESP=$(curl -sS -w "\n%{http_code}" -X POST -H "Content-Type: application/json" -H "Authorization: token $TOKEN" -d "$BODY" "$API")
-            HTTP_CODE=$(echo "$RESP" | tail -1)
-            RES_BODY=$(echo "$RESP" | sed '$d')
-            echo "[DEBUG] POST body=$BODY -> HTTP $HTTP_CODE" >&2
-            echo "[DEBUG] response: $RES_BODY" >&2
-
-            if [ "$HTTP_CODE" != "200" ] && [ "$HTTP_CODE" != "201" ]; then
-              # try POST with "data" field name
-              echo "[DEBUG] === POST attempt with field: data ===" >&2
-              BODY="{\"data\":\"$VAL\"}"
-              RESP=$(curl -sS -w "\n%{http_code}" -X POST -H "Content-Type: application/json" -H "Authorization: token $TOKEN" -d "$BODY" "$API")
-              HTTP_CODE=$(echo "$RESP" | tail -1)
-              RES_BODY=$(echo "$RESP" | sed '$d')
-              echo "[DEBUG] POST body=$BODY -> HTTP $HTTP_CODE" >&2
-              echo "[DEBUG] response: $RES_BODY" >&2
-            fi
+          HTTP_CODE=$(curl -sS -o /dev/null -w "%{http_code}" -X PUT -H "Content-Type: application/json" -H "Authorization: token $TOKEN" -d "$BODY" "$API")
+          if [ "$HTTP_CODE" = "422" ] || [ "$HTTP_CODE" = "404" ]; then
+            curl -sSf -X POST -H "Content-Type: application/json" -H "Authorization: token $TOKEN" -d "$BODY" "$API"
           fi
         }
 
@@ -113,9 +65,7 @@ runs:
 
           increment)
             CURRENT=$(get_current)
-            echo "[DEBUG] CURRENT='$CURRENT'" >&2
             NEW=$([ -n "$CURRENT" ] && echo $((CURRENT + 1)) || echo 1)
-            echo "[DEBUG] NEW='$NEW'" >&2
             put_variable "$NEW"
             echo "$NAME: $NEW"
             echo "current=$NEW" >> "$GITHUB_OUTPUT"
