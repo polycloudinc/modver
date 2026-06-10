@@ -58,10 +58,10 @@ runs:
             ;;
 
           write)
-            HTTP_CODE=$(curl -sS -o /dev/null -w "%{http_code}" -X PUT -H "Content-Type: application/json" -H "Authorization: token $TOKEN" -d "{\"name\":\"$NAME\",\"data\":\"$VALUE\"}" "$API")
+            HTTP_CODE=$(curl -sS -o /dev/null -w "%{http_code}" -X PUT -H "Content-Type: application/json" -H "Authorization: token $TOKEN" -d "{\"data\":\"$VALUE\"}" "$API")
             echo "[DEBUG] PUT $API -> HTTP $HTTP_CODE" >&2
             if [ "$HTTP_CODE" = "404" ]; then
-              curl -sSf -X POST -H "Content-Type: application/json" -H "Authorization: token $TOKEN" -d "{\"name\":\"$NAME\",\"data\":\"$VALUE\"}" "$API"
+              curl -sSf -X POST -H "Content-Type: application/json" -H "Authorization: token $TOKEN" -d "{\"data\":\"$VALUE\"}" "$API"
             fi
             echo "current=$VALUE" >> "$GITHUB_OUTPUT"
             ;;
