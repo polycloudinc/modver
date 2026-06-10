@@ -32,7 +32,6 @@ runs:
         API="$GITHUB_SERVER_URL/api/v1/repos/$GITHUB_REPOSITORY/actions/variables/$NAME"
 
         get_current() {
-          echo "::group::get_current debug" >&2
           echo "[DEBUG] GET $API" >&2
           local RESP
           RESP=$(curl -sS -w "\n%{http_code}" -H "Authorization: token $TOKEN" "$API")
@@ -49,7 +48,6 @@ runs:
             VAL=$(echo "$BODY" | sed -n 's/.*"value":"\([^"]*\)".*/\1/p')
             echo "[DEBUG] extracted (value): '$VAL'" >&2
           fi
-          echo "::endgroup::" >&2
           echo "$VAL"
         }
 

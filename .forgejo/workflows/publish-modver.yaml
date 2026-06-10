@@ -27,7 +27,7 @@ jobs:
         with:
           operation: increment
           name: VERSION_BUILD
-          token: ${{ secrets.REPO_TOKEN }}
+          token: ${{ secrets.PACKAGES_TOKEN }}
 
       - name: Render Version Number
         run: |
