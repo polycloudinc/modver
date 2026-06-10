@@ -23,7 +23,7 @@ jobs:
 
       - name: Increment Build Number
         id: build
-        uses: aleisium/actions/repo-var@main
+        uses: https://forgejo.aleisium.com/aleisium/actions/repo-var@main
         with:
           operation: increment
           name: VERSION_BUILD
