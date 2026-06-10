@@ -38,7 +38,7 @@ jobs:
       - name: Configure Forgejo registry
         run: |
           HOST=$(echo "$GITHUB_SERVER_URL" | sed 's|https://||')
-          echo "//${HOST}/api/packages/aleisium/npm/:_authToken=${{ secrets.PACKAGES_TOKEN }}" > .npmrc
+          echo "//${HOST}/api/packages/aleisium/npm/:_authToken=${{ secrets.NPM_TOKEN }}" > .npmrc
           echo "@aleisium:registry=${GITHUB_SERVER_URL}/api/packages/aleisium/npm/" >> .npmrc
         working-directory: ala-modver-cli/als-modver-cli-main
 
