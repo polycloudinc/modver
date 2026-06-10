@@ -33,26 +33,26 @@ runs:
 
         case "$OPERATION" in
           read)
-            CURRENT=$(curl -sS -H "Authorization: token $TOKEN" "$API" | sed -n 's/.*"value":"\([^"]*\)".*/\1/p')
+            CURRENT=$(curl -sS -H "Authorization: token $TOKEN" "$API" | sed -n 's/.*"data":"\([^"]*\)".*/\1/p')
             echo "current=$CURRENT" >> "$GITHUB_OUTPUT"
             ;;
 
           write)
-            HTTP_CODE=$(curl -sS -o /dev/null -w "%{http_code}" -X PUT -H "Content-Type: application/json" -H "Authorization: token $TOKEN" -d "{\"value\":\"$VALUE\"}" "$API")
+            HTTP_CODE=$(curl -sS -o /dev/null -w "%{http_code}" -X PUT -H "Content-Type: application/json" -H "Authorization: token $TOKEN" -d "{\"name\":\"$NAME\",\"data\":\"$VALUE\"}" "$API")
             if [ "$HTTP_CODE" = "404" ]; then
-              curl -sSf -X POST -H "Content-Type: application/json" -H "Authorization: token $TOKEN" -d "{\"value\":\"$VALUE\"}" "$API"
+              curl -sSf -X POST -H "Content-Type: application/json" -H "Authorization: token $TOKEN" -d "{\"name\":\"$NAME\",\"data\":\"$VALUE\"}" "$API"
             fi
             echo "current=$VALUE" >> "$GITHUB_OUTPUT"
             ;;
 
           increment)
-            CURRENT=$(curl -sS -H "Authorization: token $TOKEN" "$API" | sed -n 's/.*"value":"\([^"]*\)".*/\1/p')
+            CURRENT=$(curl -sS -H "Authorization: token $TOKEN" "$API" | sed -n 's/.*"data":"\([^"]*\)".*/\1/p')
             NEW=$([ -n "$CURRENT" ] && echo $((CURRENT + 1)) || echo 1)
-            HTTP_CODE=$(curl -sS -o /dev/null -w "%{http_code}" -X PUT -H "Content-Type: application/json" -H "Authorization: token $TOKEN" -d "{\"value\":\"$NEW\"}" "$API")
+            HTTP_CODE=$(curl -sS -o /dev/null -w "%{http_code}" -X PUT -H "Content-Type: application/json" -H "Authorization: token $TOKEN" -d "{\"name\":\"$NAME\",\"data\":\"$NEW\"}" "$API")
             if [ "$HTTP_CODE" = "404" ]; then
-              curl -sSf -X POST -H "Content-Type: application/json" -H "Authorization: token $TOKEN" -d "{\"value\":\"$NEW\"}" "$API"
+              curl -sSf -X POST -H "Content-Type: application/json" -H "Authorization: token $TOKEN" -d "{\"name\":\"$NAME\",\"data\":\"$NEW\"}" "$API"
             fi
-            echo "VERSION_BUILD: $NEW"
+            echo "$NAME: $NEW"
             echo "current=$NEW" >> "$GITHUB_OUTPUT"
             ;;
 
