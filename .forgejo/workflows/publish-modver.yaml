@@ -21,7 +21,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Bump build number
+      - name: Increment Build Number
         id: build
         uses: ./.forgejo/actions/repo-var
         with:
@@ -29,12 +29,14 @@ jobs:
           name: VERSION_BUILD
           token: ${{ secrets.REPO_TOKEN }}
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Render Version Number
+        run: |
+          /bin/bash ./modver.sh packagejson --style semver
+          echo "VERSION: $(/bin/bash ./modver.sh show --style semver)"
         working-directory: ala-modver-cli/als-modver-cli-main
 
-      - name: Set version
-        run: /bin/bash ./modver.sh packagejson --style semver
+      - name: Install dependencies
+        run: npm ci
         working-directory: ala-modver-cli/als-modver-cli-main
 
       - name: Build

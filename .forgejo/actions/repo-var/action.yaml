@@ -52,6 +52,7 @@ runs:
             if [ "$HTTP_CODE" = "404" ]; then
               curl -sSf -X POST -H "Content-Type: application/json" -H "Authorization: token $TOKEN" -d "{\"value\":\"$NEW\"}" "$API"
             fi
+            echo "VERSION_BUILD: $NEW"
             echo "current=$NEW" >> "$GITHUB_OUTPUT"
             ;;
 
