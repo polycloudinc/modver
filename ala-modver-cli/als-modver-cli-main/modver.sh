@@ -64,7 +64,7 @@ patch_packagejson() {
         exit 1
     fi
 
-    node -e "const f=process.argv[1];const p=require(f);p.version='$version';require('fs').writeFileSync(f,JSON.stringify(p,null,2)+'\n')" "$file"
+    node -e "const fs=require('fs');const f=process.argv[1];const p=JSON.parse(fs.readFileSync(f,'utf8'));p.version='$version';fs.writeFileSync(f,JSON.stringify(p,null,2)+'\n')" "$file"
 }
 
 if [[ $# -gt 0 ]]; then
