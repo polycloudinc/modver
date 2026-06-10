@@ -31,14 +31,37 @@ runs:
       run: |
         API="$GITHUB_SERVER_URL/api/v1/repos/$GITHUB_REPOSITORY/actions/variables/$NAME"
 
+        get_current() {
+          echo "::group::get_current debug" >&2
+          echo "[DEBUG] GET $API" >&2
+          local RESP
+          RESP=$(curl -sS -w "\n%{http_code}" -H "Authorization: token $TOKEN" "$API")
+          local HTTP_CODE
+          HTTP_CODE=$(echo "$RESP" | tail -1)
+          local BODY
+          BODY=$(echo "$RESP" | sed '$d')
+          echo "[DEBUG] HTTP $HTTP_CODE" >&2
+          echo "[DEBUG] body: $BODY" >&2
+          local VAL
+          VAL=$(echo "$BODY" | sed -n 's/.*"data":"\([^"]*\)".*/\1/p')
+          echo "[DEBUG] extracted (data): '$VAL'" >&2
+          if [ -z "$VAL" ]; then
+            VAL=$(echo "$BODY" | sed -n 's/.*"value":"\([^"]*\)".*/\1/p')
+            echo "[DEBUG] extracted (value): '$VAL'" >&2
+          fi
+          echo "::endgroup::" >&2
+          echo "$VAL"
+        }
+
         case "$OPERATION" in
           read)
-            CURRENT=$(curl -sS -H "Authorization: token $TOKEN" "$API" | sed -n 's/.*"data":"\([^"]*\)".*/\1/p')
+            CURRENT=$(get_current)
             echo "current=$CURRENT" >> "$GITHUB_OUTPUT"
             ;;
 
           write)
             HTTP_CODE=$(curl -sS -o /dev/null -w "%{http_code}" -X PUT -H "Content-Type: application/json" -H "Authorization: token $TOKEN" -d "{\"name\":\"$NAME\",\"data\":\"$VALUE\"}" "$API")
+            echo "[DEBUG] PUT $API -> HTTP $HTTP_CODE" >&2
             if [ "$HTTP_CODE" = "404" ]; then
               curl -sSf -X POST -H "Content-Type: application/json" -H "Authorization: token $TOKEN" -d "{\"name\":\"$NAME\",\"data\":\"$VALUE\"}" "$API"
             fi
@@ -46,9 +69,12 @@ runs:
             ;;
 
           increment)
-            CURRENT=$(curl -sS -H "Authorization: token $TOKEN" "$API" | sed -n 's/.*"data":"\([^"]*\)".*/\1/p')
+            CURRENT=$(get_current)
+            echo "[DEBUG] CURRENT='$CURRENT'" >&2
             NEW=$([ -n "$CURRENT" ] && echo $((CURRENT + 1)) || echo 1)
+            echo "[DEBUG] NEW='$NEW'" >&2
             HTTP_CODE=$(curl -sS -o /dev/null -w "%{http_code}" -X PUT -H "Content-Type: application/json" -H "Authorization: token $TOKEN" -d "{\"name\":\"$NAME\",\"data\":\"$NEW\"}" "$API")
+            echo "[DEBUG] PUT $API -> HTTP $HTTP_CODE" >&2
             if [ "$HTTP_CODE" = "404" ]; then
               curl -sSf -X POST -H "Content-Type: application/json" -H "Authorization: token $TOKEN" -d "{\"name\":\"$NAME\",\"data\":\"$NEW\"}" "$API"
             fi
