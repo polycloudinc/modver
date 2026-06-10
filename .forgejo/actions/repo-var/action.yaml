@@ -1,0 +1,62 @@
+name: Repo Var
+description: Manage Forgejo Actions repository variables
+inputs:
+  operation:
+    description: 'read | write | increment'
+    required: false
+    default: read
+  name:
+    description: Variable name
+    required: true
+  value:
+    description: Value to set (required for write)
+    required: false
+  token:
+    description: Forgejo API token
+    required: true
+outputs:
+  current:
+    description: The variable's value after the operation
+    value: ${{ steps.manage.outputs.current }}
+runs:
+  using: composite
+  steps:
+    - id: manage
+      shell: bash
+      env:
+        OPERATION: ${{ inputs.operation }}
+        NAME: ${{ inputs.name }}
+        VALUE: ${{ inputs.value }}
+        TOKEN: ${{ inputs.token }}
+      run: |
+        API="$GITHUB_SERVER_URL/api/v1/repos/$GITHUB_REPOSITORY/actions/variables/$NAME"
+
+        case "$OPERATION" in
+          read)
+            CURRENT=$(curl -sS -H "Authorization: token $TOKEN" "$API" | sed -n 's/.*"value":"\([^"]*\)".*/\1/p')
+            echo "current=$CURRENT" >> "$GITHUB_OUTPUT"
+            ;;
+
+          write)
+            HTTP_CODE=$(curl -sS -o /dev/null -w "%{http_code}" -X PUT -H "Content-Type: application/json" -H "Authorization: token $TOKEN" -d "{\"value\":\"$VALUE\"}" "$API")
+            if [ "$HTTP_CODE" = "404" ]; then
+              curl -sSf -X POST -H "Content-Type: application/json" -H "Authorization: token $TOKEN" -d "{\"value\":\"$VALUE\"}" "$API"
+            fi
+            echo "current=$VALUE" >> "$GITHUB_OUTPUT"
+            ;;
+
+          increment)
+            CURRENT=$(curl -sS -H "Authorization: token $TOKEN" "$API" | sed -n 's/.*"value":"\([^"]*\)".*/\1/p')
+            NEW=$([ -n "$CURRENT" ] && echo $((CURRENT + 1)) || echo 1)
+            HTTP_CODE=$(curl -sS -o /dev/null -w "%{http_code}" -X PUT -H "Content-Type: application/json" -H "Authorization: token $TOKEN" -d "{\"value\":\"$NEW\"}" "$API")
+            if [ "$HTTP_CODE" = "404" ]; then
+              curl -sSf -X POST -H "Content-Type: application/json" -H "Authorization: token $TOKEN" -d "{\"value\":\"$NEW\"}" "$API"
+            fi
+            echo "current=$NEW" >> "$GITHUB_OUTPUT"
+            ;;
+
+          *)
+            echo "repo-var: invalid operation '$OPERATION'. Valid: read, write, increment" >&2
+            exit 1
+            ;;
+        esac

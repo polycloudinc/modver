@@ -6,6 +6,7 @@ on:
     paths:
       - 'ala-modver-cli/**'
       - '.forgejo/workflows/publish-modver.yaml'
+      - '.forgejo/actions/repo-var/**'
       - 'version'
   workflow_dispatch:
 
@@ -19,6 +20,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - name: Bump build number
+        id: build
+        uses: ./.forgejo/actions/repo-var
+        with:
+          operation: increment
+          name: VERSION_BUILD
+          token: ${{ secrets.REPO_TOKEN }}
 
       - name: Install dependencies
         run: npm ci
