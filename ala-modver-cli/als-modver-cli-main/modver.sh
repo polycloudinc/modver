@@ -9,6 +9,15 @@ VERSION_FULL_DOTTED_4="${VERSION_MAJOR}.${VERSION_MINOR}.${VERSION_REVISION}.${V
 
 VERSION_FULL_DOTTED="$VERSION_FULL_DOTTED_4"
 
+resolve_version() {
+    local style="$1"
+    case "$style" in
+        full)             echo "$VERSION_FULL_DOTTED_4" ;;
+        semver|revision)  echo "$VERSION_FULL_DOTTED_3" ;;
+        *)                echo "modver: invalid style '$style'. Valid values: full, semver, revision" >&2 ; exit 1 ;;
+    esac
+}
+
 show_version() {
     local style="full"
 
@@ -24,17 +33,58 @@ show_version() {
         esac
     done
 
-    case "$style" in
-        full)             echo "$VERSION_FULL_DOTTED_4" ;;
-        semver|revision)  echo "$VERSION_FULL_DOTTED_3" ;;
-        *)                echo "modver: invalid style '$style'. Valid values: full, semver, revision" >&2 ; exit 1 ;;
-    esac
+    resolve_version "$style"
 }
 
-if [[ $# -gt 0 ]] && [[ "$1" == "show" ]]; then
-    shift
-    show_version "$@"
+patch_packagejson() {
+    local style="semver"
+    local file="package.json"
+
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+            -s|--style)
+                style="$2"
+                shift 2
+                ;;
+            -f|--file)
+                file="$2"
+                shift 2
+                ;;
+            *)
+                shift
+                ;;
+        esac
+    done
+
+    local version
+    version=$(resolve_version "$style")
+
+    if [[ ! -f "$file" ]]; then
+        echo "modver: file not found: $file" >&2
+        exit 1
+    fi
+
+    node -e "const f=process.argv[1];const p=require(f);p.version='$version';require('fs').writeFileSync(f,JSON.stringify(p,null,2)+'\n')" "$file"
+}
+
+if [[ $# -gt 0 ]]; then
+    case "$1" in
+        show)
+            shift
+            show_version "$@"
+            ;;
+        packagejson)
+            shift
+            patch_packagejson "$@"
+            ;;
+        *)
+            echo "usage: modver show [-s|--style full|semver|revision]"
+            echo "       modver packagejson [-s|--style full|semver|revision] [-f|--file path]"
+            exit 1
+            ;;
+    esac
 else
     echo "usage: modver show [-s|--style full|semver|revision]"
+    echo "       modver packagejson [-s|--style full|semver|revision] [-f|--file path]"
     exit 1
 fi

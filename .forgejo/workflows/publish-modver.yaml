@@ -25,10 +25,7 @@ jobs:
         working-directory: ala-modver-cli/als-modver-cli-main
 
       - name: Set version
-        run: |
-          source ./modver.sh
-          echo VERSION=$VERSION_FULL_DOTTED_3
-          node -e "const p=require('./package.json');p.version='${VERSION_FULL_DOTTED_3}';require('fs').writeFileSync('package.json',JSON.stringify(p,null,2)+'\n')"
+        run: /bin/bash ./modver.sh packagejson --style semver
         working-directory: ala-modver-cli/als-modver-cli-main
 
       - name: Build
