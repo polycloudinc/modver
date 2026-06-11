@@ -2,7 +2,7 @@ name: Publish modver CLI
 
 on:
   push:
-    branches: [main]
+    branches: [master]
     paths:
       - 'ala-modver-cli/**'
       - '.forgejo/workflows/publish-modver.yaml'
@@ -23,7 +23,7 @@ jobs:
 
       - name: Increment Build Number
         id: build
-        uses: https://forgejo.aleisium.com/aleisium/actions/repo-var@main
+        uses: https://forgejo.aleisium.com/aleisium/actions/repo-var@master
         with:
           operation: increment
           name: VERSION_BUILD
@@ -33,6 +33,16 @@ jobs:
         run: |
           /bin/bash ./modver.sh packagejson --style semver
           echo "VERSION: $(/bin/bash ./modver.sh show --style semver)"
+        working-directory: ala-modver-cli/als-modver-cli-main
+
+      - name: Tag and push
+        run: |
+          TAG="v$(/bin/bash ./modver.sh show --style semver)"
+          echo "Tagging ${TAG}"
+          git config user.email "ci@forgejo.aleisium.com"
+          git config user.name "Forgejo CI"
+          git tag -a "${TAG}" -m "Release ${TAG}"
+          git push origin "${TAG}"
         working-directory: ala-modver-cli/als-modver-cli-main
 
       - name: Install dependencies
