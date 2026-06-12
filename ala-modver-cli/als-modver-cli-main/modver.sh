@@ -1,6 +1,30 @@
 #!/usr/bin/env bash
 
-source "$(dirname "${BASH_SOURCE[0]}")/../../version"
+find_version_file() {
+    local dir="$PWD"
+    while true; do
+        if [[ -f "$dir/version" ]]; then
+            echo "$dir/version"
+            return 0
+        fi
+        if [[ -d "$dir/.git" ]] || [[ -f "$dir/.git" ]]; then
+            break
+        fi
+        local parent
+        parent="$(dirname "$dir")"
+        if [[ "$parent" == "$dir" ]]; then
+            break
+        fi
+        dir="$parent"
+    done
+    return 1
+}
+
+version_file=$(find_version_file) || {
+    echo "modver: version file not found" >&2
+    exit 1
+}
+source "$version_file"
 
 VERSION_REVISION=$(git rev-list HEAD --count)
 
