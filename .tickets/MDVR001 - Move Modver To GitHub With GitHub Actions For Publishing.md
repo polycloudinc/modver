@@ -16,14 +16,14 @@ ticket_completed:
 ---
 # Introduction
 
-Migrate the ModVer repository and its CI/CD pipeline from Forgejo to GitHub, replacing the Forgejo Actions workflow with an equivalent GitHub Actions workflow that builds, versions, tags, and publishes the @aleisium/modver npm package.
+Migrate the ModVer repository and its CI/CD pipeline from Forgejo to GitHub, replacing the Forgejo Actions workflow with an equivalent GitHub Actions workflow that builds, versions, tags, and publishes the @polycloudinc/modver npm package.
 
 # Requirements
 
 - The full repository (all branches, tags, and commit history) is pushed to a GitHub repository
 - A GitHub Actions workflow triggers on push to master when als-modver-cli/**, version, or the workflow file changes, and supports manual dispatch
 - The workflow computes the version using modver.sh, patches package.json, creates and pushes a git tag, builds the package, and publishes it to the target npm registry
-- The npx @aleisium/modver command resolves and runs correctly from the target registry
+- The npx @polycloudinc/modver command resolves and runs correctly from the target registry
 - The .forgejo/ directory is removed after migration is verified
 - Documentation is updated to reflect any changes in distribution or registry scoping
 
@@ -47,6 +47,6 @@ Migrate the ModVer repository and its CI/CD pipeline from Forgejo to GitHub, rep
   - [x] Publish: configure `.npmrc` for npmjs.org with `NPM_TOKEN` secret, run `npm publish`
 - [ ] Provision `NPM_TOKEN` secret in the GitHub repository
 - [ ] Trigger a test push and verify the workflow completes successfully
-- [ ] Verify `npx @aleisium/modver` resolves from npmjs.org
+- [ ] Verify `npx @polycloudinc/modver` resolves from npmjs.org
 - [x] Remove the `.forgejo/` directory
 - [x] Update `ModVer.md` — no changes needed; npx resolves from npmjs.org by default

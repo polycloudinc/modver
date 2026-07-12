@@ -1,6 +1,6 @@
 {
-  "name": "@aleisium/modver",
-  "version": "0.0.0",
+  "name": "@polycloudinc/modver",
+  "version": "0.0.30",
   "bin": {
     "modver": "./modver.sh"
   },
