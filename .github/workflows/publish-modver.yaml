@@ -57,5 +57,5 @@ jobs:
         working-directory: als-modver-cli/als-modver-cli-main
 
       - name: Publish
-        run: npm publish --provenance --access public
+        run: npm publish --access public
         working-directory: als-modver-cli/als-modver-cli-main
