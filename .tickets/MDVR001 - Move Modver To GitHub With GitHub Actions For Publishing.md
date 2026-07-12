@@ -21,7 +21,7 @@ Migrate the ModVer repository and its CI/CD pipeline from Forgejo to GitHub, rep
 # Requirements
 
 - The full repository (all branches, tags, and commit history) is pushed to a GitHub repository
-- A GitHub Actions workflow triggers on push to master when als-modver-cli/**, version, or the workflow file changes, and supports manual dispatch
+- A GitHub Actions workflow triggers on push to master when polycloud-modver-cli/**, version, or the workflow file changes, and supports manual dispatch
 - The workflow computes the version using modver.sh, patches package.json, creates and pushes a git tag, builds the package, and publishes it to the target npm registry
 - The npx @polycloudinc/modver command resolves and runs correctly from the target registry
 - The .forgejo/ directory is removed after migration is verified
@@ -39,7 +39,7 @@ Migrate the ModVer repository and its CI/CD pipeline from Forgejo to GitHub, rep
 
 - [ ] Create GitHub repository and push the full repository with all branches, tags, and history
 - [x] Create `.github/workflows/publish-modver.yaml` replicating the Forgejo workflow:
-  - [x] Trigger on push to master for `als-modver-cli/**`, `version`, and workflow file paths, plus `workflow_dispatch`
+  - [x] Trigger on push to master for `polycloud-modver-cli/**`, `version`, and workflow file paths, plus `workflow_dispatch`
   - [x] Checkout with `fetch-depth: 0`
   - [x] Compute version: replace `repo-var` build number increment with `GITHUB_RUN_NUMBER`, run `modver.sh packagejson --style semver`
   - [x] Tag and push: create git tag from `modver.sh show --style semver`

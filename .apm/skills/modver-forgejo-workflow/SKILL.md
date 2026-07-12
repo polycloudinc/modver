@@ -47,7 +47,7 @@ CI time; their values in the file are overridden.
 
 ### Modver CLI
 
-Available at the component working directory (`als-modver-cli/als-modver-cli-main`).
+Available at the component working directory (`polycloud-modver-cli/polycloud-modver-cli-main`).
 Subcommands:
 - `modver show [-s|--style full|semver|revision]` — prints the version to stdout
 - `modver packagejson [-s|--style ...] [-f|--file path]` — patches `version` in a package.json

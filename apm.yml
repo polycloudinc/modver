@@ -2,7 +2,7 @@ name: modver-skills
 version: 1.0.0
 description: Skills for creating Forgejo CI/CD workflows with modver versioning and
   build number management
-author: aleisium
+author: polycloud
 dependencies:
   apm: []
   mcp: []

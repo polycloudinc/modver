@@ -22,12 +22,12 @@ Add an MIT licence to the modver project so that the repository is properly lice
 
 - A `LICENSE` file containing the standard MIT licence is added to the repository root
 - The licence grants permission for use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the software
-- The `package.json` in `als-modver-cli/als-modver-cli-main/` declares `"license": "MIT"`
+- The `package.json` in `polycloud-modver-cli/polycloud-modver-cli-main/` declares `"license": "MIT"`
 
 # Technical Solution
 
 - Create a `LICENSE` file in the repository root with the standard MIT licence text, copyright assigned to Aleisium for 2026
-- Add `"license": "MIT"` to `als-modver-cli/als-modver-cli-main/package.json`
+- Add `"license": "MIT"` to `polycloud-modver-cli/polycloud-modver-cli-main/package.json`
 
 # Execution Plan
 

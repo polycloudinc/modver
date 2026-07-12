@@ -23,7 +23,7 @@ Add copyright assertions to all source files in the modver project that support 
 - Each source file that supports comment headers includes a copyright assertion
 - JSON files are excluded (no comment support)
 - The `version` file is excluded (sourced as shell script)
-- The `modver.sh` symlink at the repo root targets `als-modver-cli/als-modver-cli-main/modver.sh` (header goes on the target)
+- The `modver.sh` symlink at the repo root targets `polycloud-modver-cli/polycloud-modver-cli-main/modver.sh` (header goes on the target)
 - A `COPYRIGHT` file at the repo root declares the copyright holder
 - The copyright holder is Brendon Matheson for the year 2026
 
@@ -51,9 +51,9 @@ Files in scope:
 - `.gitignore`
 - `.github/workflows/publish-modver.yaml`
 - `ModVer.md`
-- `als-modver-cli/als-modver-cli-main/component.yaml`
-- `als-modver-cli/als-modver-cli-main/modver.sh`
-- `als-modver-cli/module.yaml`
+- `polycloud-modver-cli/polycloud-modver-cli-main/component.yaml`
+- `polycloud-modver-cli/polycloud-modver-cli-main/modver.sh`
+- `polycloud-modver-cli/module.yaml`
 - `apm.yml`
 - `org.yaml`
 - `product.yaml`

@@ -7,7 +7,7 @@ on:
   push:
     branches: [master]
     paths:
-      - 'als-modver-cli/**'
+      - 'polycloud-modver-cli/**'
       - '.github/workflows/publish-modver.yaml'
       - 'version'
   workflow_dispatch:
@@ -36,7 +36,7 @@ jobs:
         run: |
           /bin/bash ./modver.sh packagejson --style semver
           echo "VERSION: $(/bin/bash ./modver.sh show --style semver)"
-        working-directory: als-modver-cli/als-modver-cli-main
+        working-directory: polycloud-modver-cli/polycloud-modver-cli-main
 
       - name: Tag and push
         run: |
@@ -46,16 +46,16 @@ jobs:
           git config user.name "GitHub Actions"
           git tag -a "${TAG}" -m "Release ${TAG}"
           git push origin "${TAG}"
-        working-directory: als-modver-cli/als-modver-cli-main
+        working-directory: polycloud-modver-cli/polycloud-modver-cli-main
 
       - name: Install dependencies
         run: npm ci
-        working-directory: als-modver-cli/als-modver-cli-main
+        working-directory: polycloud-modver-cli/polycloud-modver-cli-main
 
       - name: Build
         run: npm run build
-        working-directory: als-modver-cli/als-modver-cli-main
+        working-directory: polycloud-modver-cli/polycloud-modver-cli-main
 
       - name: Publish
         run: npm publish --access public
-        working-directory: als-modver-cli/als-modver-cli-main
+        working-directory: polycloud-modver-cli/polycloud-modver-cli-main
