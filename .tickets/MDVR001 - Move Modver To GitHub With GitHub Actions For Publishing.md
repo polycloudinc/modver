@@ -7,12 +7,12 @@ code: MDVR001
 aliases:
   - MDVR001
 name: Move Modver To GitHub With GitHub Actions For Publishing
-ticket_status: "[[Backlog]]"
+ticket_status: "[[Complete]]"
 ticket_priority: Medium
 ticket_rank: 1
 ticket_created: 2026-07-06T07:17:01Z
-ticket_updated: 2026-07-06T07:17:01Z
-ticket_completed:
+ticket_updated: 2026-07-12T00:00:00Z
+ticket_completed: 2026-07-12T00:00:00Z
 ---
 # Introduction
 

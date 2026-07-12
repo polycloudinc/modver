@@ -7,12 +7,12 @@ code: MDVR004
 aliases:
   - MDVR004
 name: Set Up Publication To Npmjs.Org
-ticket_status: "[[Backlog]]"
+ticket_status: "[[Complete]]"
 ticket_priority: Medium
 ticket_rank: 4
 ticket_created: 2026-07-12T00:00:00Z
 ticket_updated: 2026-07-12T00:00:00Z
-ticket_completed:
+ticket_completed: 2026-07-12T00:00:00Z
 ---
 # Introduction
 
