@@ -2,9 +2,9 @@ lockfile_version: '1'
 generated_at: '2026-07-06T06:42:14.600788+00:00'
 apm_version: 0.18.0
 dependencies:
-- repo_url: aleisium/mv_pdg_tickets
-  host: forgejo.aleisium.com
-  resolved_commit: af412f24416f35fdc90b7fa0f082227d2f9dbe51
+- repo_url: polycloudinc/ticketscli
+  host: github.com
+  resolved_commit: d45f1ee9d461d716e668822a3c9d6d8f6359f74c
   package_type: apm_package
   deployed_files:
   - .agents/skills/tickets-create
@@ -14,7 +14,7 @@ dependencies:
   - .agents/skills/tickets-rank
   - .agents/skills/tickets-review
   - .agents/skills/tickets-transition
-  content_hash: sha256:58109b8e655f289ce1ba3f2f974f778edc53c8040bb5eafc7a95319d1b979dc3
+  content_hash: sha256:69f77afab28959e474bd228df8eb71d9ab9014648e08f1f60feceb6a51b533e1
   is_dev: true
 local_deployed_files:
 - .agents/skills/modver-forgejo-workflow
