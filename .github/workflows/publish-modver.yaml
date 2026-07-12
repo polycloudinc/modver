@@ -1,3 +1,6 @@
+# Copyright © 2026 Brendon Matheson
+# SPDX-License-Identifier: MIT
+
 name: Publish modver CLI
 
 on:

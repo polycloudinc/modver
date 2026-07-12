@@ -1,3 +1,6 @@
+# Copyright © 2026 Brendon Matheson
+# SPDX-License-Identifier: MIT
+
 FROM mcr.microsoft.com/devcontainers/base:debian
 
 # Minimal development image for this repository.

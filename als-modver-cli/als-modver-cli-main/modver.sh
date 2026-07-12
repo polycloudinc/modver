@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Copyright © 2026 Brendon Matheson
+# SPDX-License-Identifier: MIT
 
 find_version_file() {
     local dir="$PWD"

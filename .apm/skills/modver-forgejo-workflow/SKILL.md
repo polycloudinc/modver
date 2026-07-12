@@ -8,6 +8,8 @@ description: >-
   CI/CD pipelines that derive SemVer from git history plus a static version file.
 ---
 
+<!-- Copyright © 2026 Brendon Matheson | SPDX-License-Identifier: MIT -->
+
 A Forgejo Actions workflow that publishes an NPM package versioned by modver.
 The workflow bumps the build number, renders a 3-part SemVer (MAJOR.MINOR.REVISION),
 patches `package.json`, tags the repo, and publishes to the Forgejo NPM registry.

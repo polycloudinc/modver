@@ -1,4 +1,7 @@
 #!/bin/bash
+# Copyright © 2026 Brendon Matheson
+# SPDX-License-Identifier: MIT
+
 set -e
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

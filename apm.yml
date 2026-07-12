@@ -1,3 +1,6 @@
+# Copyright © 2026 Brendon Matheson
+# SPDX-License-Identifier: MIT
+
 name: modver-skills
 version: 1.0.0
 description: Skills for creating Forgejo CI/CD workflows with modver versioning and
