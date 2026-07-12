@@ -1,0 +1,58 @@
+name: Publish modver CLI
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'als-modver-cli/**'
+      - '.github/workflows/publish-modver.yaml'
+      - 'version'
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set Build Number
+        run: sed -i "s/^VERSION_BUILD=.*/VERSION_BUILD=${{ github.run_number }}/" version
+
+      - name: Render Version Number
+        run: |
+          /bin/bash ./modver.sh packagejson --style semver
+          echo "VERSION: $(/bin/bash ./modver.sh show --style semver)"
+        working-directory: als-modver-cli/als-modver-cli-main
+
+      - name: Tag and push
+        run: |
+          TAG="v$(/bin/bash ./modver.sh show --style semver)"
+          echo "Tagging ${TAG}"
+          git config user.email "actions@github.com"
+          git config user.name "GitHub Actions"
+          git tag -a "${TAG}" -m "Release ${TAG}"
+          git push origin "${TAG}"
+        working-directory: als-modver-cli/als-modver-cli-main
+
+      - name: Install dependencies
+        run: npm ci
+        working-directory: als-modver-cli/als-modver-cli-main
+
+      - name: Build
+        run: npm run build
+        working-directory: als-modver-cli/als-modver-cli-main
+
+      - name: Configure npm registry
+        run: echo "//registry.npmjs.org/:_authToken=${{ secrets.NPM_TOKEN }}" > .npmrc
+        working-directory: als-modver-cli/als-modver-cli-main
+
+      - name: Publish
+        run: npm publish
+        working-directory: als-modver-cli/als-modver-cli-main

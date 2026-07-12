@@ -1,1 +1,1 @@
-ala-modver-cli/als-modver-cli-main/modver.sh
+als-modver-cli/als-modver-cli-main/modver.sh

@@ -12,6 +12,8 @@ RUN apt-get update \
     ca-certificates \
     sudo \
     build-essential \
+    python3 \
+    python3-yaml \
   && apt-get clean \
   && rm -rf /var/lib/apt/lists/*
 
